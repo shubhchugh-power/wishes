@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+ margin:0;
+ height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background: linear-gradient(135deg,#000,#2b0028,#66003d,#000);
+ background-size:300% 300%;
+ animation:bgMove 10s infinite alternate;
+ color:white;
+ font-family:'Poppins',sans-serif;
+ overflow:hidden;
+}
+@keyframes bgMove{
+ from{background-position:0 0;}
+ to{background-position:100% 100%;}
+}
+
+.container{text-align:center;z-index:5}
+
+/* Start */
+.start{animation:fadeIn 1s forwards;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.tap-btn{
+ background:#ff0077;
+ padding:14px 28px;
+ border-radius:40px;
+ margin-top:25px;
+ display:inline-block;
+ font-size:18px;
+ cursor:pointer;
+ box-shadow:0 0 25px rgba(255,0,128,.7);
+ transition:.3s;
+}
+.tap-btn:hover{transform:scale(1.1)}
+
+/* Card */
+.card{
+ display:none;
+ background:rgba(255,255,255,0.08);
+ border-radius:20px;
+ padding:22px;
+ box-shadow:0 0 30px rgba(255,0,150,.9);
+ animation:pop .7s forwards;
+}
+@keyframes pop{
+ from{transform:scale(.7);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+
+.heading{
+ font-size:26px;
+ font-weight:600;
+ margin-bottom:12px;
+}
+
+.type{
+ font-size:19px;
+ line-height:1.6;
+ white-space:pre-line;
+}
+
+/* Smooth message before ticket */
+.before-ticket{
+ display:none;
+ margin-top:15px;
+ font-size:18px;
+ opacity:0;
+ transform:translateY(20px);
+ animation:showMsg .8s forwards;
+}
+@keyframes showMsg{
+ to{opacity:1;transform:translateY(0)}
+}
+
+/* Ticket */
+.ticket{
+ display:none;
+ margin-top:18px;
+ opacity:0;
+ transform:scale(.7);
+ animation:showTicket 1s forwards;
+}
+@keyframes showTicket{
+ to{opacity:1;transform:scale(1);}
+}
+
+.ticket-box{
+ background:linear-gradient(135deg,#d4af37,#ffe066,#e6b800);
+ color:#000;
+ padding:25px;
+ border-radius:20px;
+ box-shadow:0 0 35px rgba(255,215,0,.9);
+ font-size:22px;
+ font-weight:bold;
+ animation:shine 2s infinite alternate;
+}
+@keyframes shine{
+ from{box-shadow:0 0 12px gold;}
+ to{box-shadow:0 0 40px gold;}
+}
+
+.next{
+ background:#ff0077;
+ padding:10px 20px;
+ border-radius:12px;
+ margin-top:18px;
+ display:inline-block;
+ cursor:pointer;
+}
+
+/* ******** SMOOTH NEW FINAL PAGE ******** */
+.full-page{
+ position:fixed;
+ inset:0;
+ background:linear-gradient(135deg,#1c0020,#4b003d,#ff0077);
+ display:none;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ z-index:999;
+ padding:25px;
+
+ /* SMOOTH TRANSITION */
+ opacity:0;
+ transform:translateY(40px) scale(0.97);
+ transition:all .9s cubic-bezier(.21,.85,.29,1);
+}
+
+.full-page.show{
+ opacity:1;
+ transform:translateY(0) scale(1);
+}
+
+.final-text{
+ font-family:'Dancing Script',cursive;
+ font-size:22px;
+ color:#ffe4fb;
+ line-height:1.5;
+ text-shadow:0 0 14px #ff0077;
+ max-width:1000px;
+}
+
+/* Hearts */
+.heart{
+ position:absolute;
+ color:pink;
+ font-size:22px;
+ animation:floating 3s linear infinite;
+}
+@keyframes floating{
+ from{transform:translateY(0);opacity:1;}
+ to{transform:translateY(-150px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm">
+ <source src="https://cdn.pixabay.com/audio/2023/03/13/audio_3b2a1a5a73.mp3">
+</audio>
+
+<div class="container" id="mainPage">
+
+ <div class="start" id="startScreen">
+   <h2>✨ A New Year Surprise For You ✨</h2>
+   <div class="tap-btn" onclick="openCard()">Tap to Open 💖</div>
+ </div>
+
+ <div class="card" id="cardBox">
+   <div class="heading">✨ A new year deserves something more than just a wish…</div>
+
+   <div id="typeText" class="type"></div>
+
+   <div class="before-ticket" id="beforeMsg">
+     💫 Something precious is waiting for you...
+   </div>
+
+   <div class="ticket" id="ticketBox">
+     <div class="ticket-box">
+       🎟️ Golden Ticket To 2026 🎟️ <br>
+       A year full of smiles, love & happiness 💛
+     </div>
+     <div class="next" onclick="showMessage()">Next ➜</div>
+   </div>
+ </div>
+</div>
+
+
+<!-- FINAL PAGE -->
+<div class="full-page" id="lovePage">
+ <div class="final-text">
+Before the calendar turns 2026… ✨  
+I just want to tell you…  
+❤️ You are one of my happiest moments of life jisko main kabhi nahi bhulungi ❤️  
+
+It was so random that I met you…  
+Maybe you don't know this… but I learned a lot from you… 🌸  
+
+I don’t know what you feel about me…  
+but Thank you… truly… for so many reasons which are hard to express 🤍  
+
+I’ll always wish jo bhi tum chaho wo sab mile…  
+Aur kabhi bhi koi problem ho toh feel free to express…  
+I promise… main kabhi judge nahi karungi… just be you 💕🙂
+ </div>
+</div>
+
+<script>
+let music=document.getElementById("bgm");
+let typingText="Something thoughtful…\nSomething personal…\nSomething straight from the heart 💖";
+let index=0;
+
+function openCard(){
+ music.play().catch(()=>{});
+ document.getElementById("startScreen").style.display="none";
+ document.getElementById("cardBox").style.display="block";
+ typeEffect();
+ createHearts();
+}
+
+function typeEffect(){
+ if(index < typingText.length){
+   document.getElementById("typeText").innerHTML += typingText.charAt(index);
+   index++;
+   setTimeout(typeEffect,55);
+ } else{
+   document.getElementById("beforeMsg").style.display="block";
+   setTimeout(()=>{ document.getElementById("ticketBox").style.display="block"; },900);
+ }
+}
+
+/* SUPER SMOOTH FINAL PAGE */
+function showMessage(){
+ document.getElementById("mainPage").style.display="none";
+ const love = document.getElementById("lovePage");
+ love.style.display="flex";
+ setTimeout(()=>{ love.classList.add("show"); },50);
+}
+
+/* Hearts */
+function createHearts(){
+ setInterval(()=>{
+   let heart=document.createElement("div");
+   heart.innerHTML="💖";
+   heart.classList.add("heart");
+   heart.style.left=Math.random()*window.innerWidth+"px";
+   document.body.appendChild(heart);
+   setTimeout(()=>{heart.remove()},3000);
+ },400);
+}
+</script>
+
+</body>
+</html>
